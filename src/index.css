@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2563eb #ffffff;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  }
+  
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28;
+  }
+
+  .gradient-text {
+    @apply text-brand;
+  }
+
+  .gold-glow {
+    @apply shadow-sm;
+  }
+
+  .nav-link {
+    @apply relative inline-block text-slate-700 hover:text-brand transition-colors;
+  }
+
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-brand transition-all duration-300;
+    content: '';
+  }
+
+  .group:hover .nav-link::after {
+    @apply w-full;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand text-white font-semibold rounded-md shadow-sm hover:bg-blue-700 transition-all duration-200;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 10px 20px -12px rgba(29, 78, 216, 0.7);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-slate-300 text-slate-700 bg-white hover:bg-slate-50 rounded-md transition-all duration-200;
+  }
+
+  .btn-secondary:hover {
+    box-shadow: 0 8px 18px -14px rgba(15, 23, 42, 0.5);
+  }
+}
